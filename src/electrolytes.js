@@ -28,7 +28,10 @@ function Electrolytes() {
   // Serum Osmolality: 2 * sodium + glucose / 18 + bun / 2.8
   const handleOsmolalityChange = (newState) => {
     if (newState.sodium && newState.glucose && newState.bun) {
-      const osmolality = (2 * newState.sodium + newState.glucose / 18 + newState.bun / 2.8).toFixed(2)
+      const sodium = parseFloat(newState.sodium)
+      const glucose = parseFloat(newState.glucose)
+      const bun = parseFloat(newState.bun)
+      const osmolality = (2 * sodium + glucose / 18 + bun / 2.8).toFixed(2)
       setState({ ...newState, osmolality: osmolality })
     } else {
       setState(newState)
@@ -53,7 +56,10 @@ function Electrolytes() {
   // Anion Gap: sodium - (chloride + bicarbonate)
   const handleAnionGapChange = (newState) => {
     if (newState.agSodium && newState.chloride && newState.bicarbonate) {
-      const anionGap = (newState.agSodium - (newState.chloride + newState.bicarbonate)).toFixed(2)
+      const sodium = parseFloat(newState.agSodium)
+      const chloride = parseFloat(newState.chloride)
+      const bicarbonate = parseFloat(newState.bicarbonate)
+      const anionGap = (sodium - (chloride + bicarbonate)).toFixed(2)
       setState({ ...newState, anionGap: anionGap })
     } else {
       setState(newState)
@@ -78,7 +84,9 @@ function Electrolytes() {
   // Corrected Sodium: measuredSodium + 0.016 * (glucose - 100)
   const handleCorrectedSodiumChange = (newState) => {
     if (newState.measuredSodium && newState.correctionGlucose) {
-      const correctedSodium = (newState.measuredSodium + 0.016 * (newState.correctionGlucose - 100)).toFixed(2)
+      const measuredSodium = parseFloat(newState.measuredSodium)
+      const glucose = parseFloat(newState.correctionGlucose)
+      const correctedSodium = (measuredSodium + 0.016 * (glucose - 100)).toFixed(2)
       setState({ ...newState, correctedSodium: correctedSodium })
     } else {
       setState(newState)

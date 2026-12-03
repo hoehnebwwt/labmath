@@ -26,7 +26,9 @@ function PediatricDosing() {
   // Young's Rule: (age / (age + 12)) * adultDose
   const handleYoungsRuleChange = (newState) => {
     if (newState.age && newState.adultDose) {
-      const youngsRuleDose = ((newState.age / (newState.age + 12)) * newState.adultDose).toFixed(2)
+      const age = parseFloat(newState.age)
+      const adultDose = parseFloat(newState.adultDose)
+      const youngsRuleDose = ((age / (age + 12)) * adultDose).toFixed(2)
       setState({ ...newState, youngsRuleDose: youngsRuleDose })
     } else {
       setState(newState)
@@ -46,7 +48,9 @@ function PediatricDosing() {
   // Fried's Rule: (ageMonths / 150) * adultDose
   const handleFriedsRuleChange = (newState) => {
     if (newState.ageMonths && newState.friedsAdultDose) {
-      const friedsRuleDose = ((newState.ageMonths / 150) * newState.friedsAdultDose).toFixed(2)
+      const ageMonths = parseFloat(newState.ageMonths)
+      const adultDose = parseFloat(newState.friedsAdultDose)
+      const friedsRuleDose = ((ageMonths / 150) * adultDose).toFixed(2)
       setState({ ...newState, friedsRuleDose: friedsRuleDose })
     } else {
       setState(newState)
@@ -66,7 +70,9 @@ function PediatricDosing() {
   // BSA-Based Dosing: bsa * dosePerM2
   const handleBSADoseChange = (newState) => {
     if (newState.bsa && newState.dosePerM2) {
-      const bsaDose = (newState.bsa * newState.dosePerM2).toFixed(2)
+      const bsa = parseFloat(newState.bsa)
+      const dosePerM2 = parseFloat(newState.dosePerM2)
+      const bsaDose = (bsa * dosePerM2).toFixed(2)
       setState({ ...newState, bsaDose: bsaDose })
     } else {
       setState(newState)
