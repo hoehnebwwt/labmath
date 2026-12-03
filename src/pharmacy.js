@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import './pharmacy.css'
+import Electrolytes from './electrolytes';
+import PediatricDosing from './pediatricdosing';
 
 var decimalRegex = '[0-9]+([\.][0-9]+)?'
 var intRegex = '[0-9]+'
@@ -215,6 +217,12 @@ function Pharmacy() {
           <div className='equation-right'>{state.ibw} kg</div>
         </div>
       </div>
+
+      <div className='sectionHeading'>{t('sectionElectrolytes')}</div>
+      <Electrolytes />
+
+      <div className='sectionHeading'>{t('sectionPediatricDosing')}</div>
+      <PediatricDosing />
     </div>
   )
 }
