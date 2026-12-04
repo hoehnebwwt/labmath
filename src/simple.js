@@ -22,12 +22,12 @@ function Simple() {
     heparinTotal: 0,
     // Maintenance Fluids
     maintenanceWeight: '',
-    maintenanceFluidsMlPerDay: 0,
+    maintenanceFluidsMlPerDay: '',
     // Infusion Rate
     infusionWeight: '',
     infusionDose: '',
     infusionConcentration: '',
-    infusionRateMlPerHr: 0,
+    infusionRateMlPerHr: '',
     // Osmolarity
     osmolaritySodium: '',
     osmolarityGlucose: '',
@@ -35,7 +35,7 @@ function Simple() {
     osmolarityChloride: '',
     osmolarityBicarbonate: '',
     osmolarityAdditives: '',
-    osmolarityTotal: 0,
+    osmolarityTotal: '',
   });
 
   const sterileWaterCalculation = (newState) => {
@@ -85,7 +85,7 @@ function Simple() {
   }
 
   const calculateMaintenanceFluids = (weight) => {
-    if (!weight || weight <= 0) return 0;
+    if (!weight || weight <= 0) return '';
     let total = 0;
     if (weight <= 10) {
       total = weight * 100;
@@ -128,10 +128,10 @@ function Simple() {
     const concentration = parseFloat(newState.infusionConcentration);
     
     if (weight && dose && concentration) {
-      const rate = ((dose * weight) / concentration).toFixed(2);
+      const rate = (((dose * weight) / concentration) * 60).toFixed(2);
       setState({...newState, infusionRateMlPerHr: rate});
     } else {
-      setState({...newState, infusionRateMlPerHr: 0});
+      setState({...newState, infusionRateMlPerHr: ''});
     }
   }
 
@@ -179,8 +179,13 @@ function Simple() {
     const bicarbonate = parseFloat(newState.osmolarityBicarbonate) || 0;
     const additives = parseFloat(newState.osmolarityAdditives) || 0;
     
-    const total = (2 * sodium) + (glucose / 18) + potassium + chloride + bicarbonate + additives;
-    setState({...newState, osmolarityTotal: total.toFixed(2)});
+    // Only show result if at least one input has been entered
+    if (sodium || glucose || potassium || chloride || bicarbonate || additives) {
+      const total = (2 * sodium) + (glucose / 18) + potassium + chloride + bicarbonate + additives;
+      setState({...newState, osmolarityTotal: total.toFixed(2)});
+    } else {
+      setState({...newState, osmolarityTotal: ''});
+    }
   }
 
   return (
