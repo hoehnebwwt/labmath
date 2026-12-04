@@ -32,5 +32,21 @@
   "female": "Femenino",
   "heightInches": "Altura (pulgadas)",
   "ibwMaleFormula": "Masculino: 50 + 2.3 × (pulgadas sobre 5 pies)",
-  "ibwFemaleFormula": "Femenino: 45.5 + 2.3 × (pulgadas sobre 5 pies)"
+  "ibwFemaleFormula": "Femenino: 45.5 + 2.3 × (pulgadas sobre 5 pies)",
+  "maintenanceFluids": "Fluidos de Mantenimiento (Holliday-Segar)",
+  "maintenanceFluidsFormula": "Primeros 10 kg: 100 mL/kg/día, Siguientes 10 kg: 50 mL/kg/día, Cada kg >20: 20 mL/kg/día",
+  "infusionRate": "Velocidad de Infusión",
+  "infusionRateFormula": "(Dosis × Peso) / Concentración",
+  "dosePerKgPerMin": "Dosis (mcg/kg/min)",
+  "concentrationMcgPerMl": "Concentración (mcg/mL)",
+  "infusionRateResult": "Velocidad de Infusión (mL/hr)",
+  "osmolarity": "Osmolaridad de Solución IV",
+  "osmolarityFormula": "Osmolaridad = (2 × Na) + (Glucosa/18) + (K) + (Cl) + (HCO3) + (Aditivos)",
+  "sodiumMEqPerL": "Sodio (mEq/L)",
+  "glucoseMgPerDl": "Glucosa (mg/dL)",
+  "potassiumMEqPerL": "Potasio (mEq/L)",
+  "chlorideMEqPerL": "Cloruro (mEq/L)",
+  "bicarbonateHCO3MEqPerL": "Bicarbonato (mEq/L)",
+  "additivesMOsm": "Aditivos (mOsm/L)",
+  "osmolarityResult": "Osmolaridad Total (mOsm/L)"
 }

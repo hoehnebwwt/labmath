@@ -55,5 +55,21 @@
   "bsaBasedDosing": "BSA-Based Dosing",
   "bsaBasedDosingFormula": "BSA × Dose per m²",
   "bsaM2": "BSA (m²)",
-  "dosePerM2": "Dose per m² (mg/m²)"
+  "dosePerM2": "Dose per m² (mg/m²)",
+  "maintenanceFluids": "Maintenance Fluids (Holliday-Segar)",
+  "maintenanceFluidsFormula": "First 10 kg: 100 mL/kg/day, Next 10 kg: 50 mL/kg/day, Each kg >20: 20 mL/kg/day",
+  "infusionRate": "Infusion Rate",
+  "infusionRateFormula": "(Dose × Weight) / Concentration",
+  "dosePerKgPerMin": "Dose (mcg/kg/min)",
+  "concentrationMcgPerMl": "Concentration (mcg/mL)",
+  "infusionRateResult": "Infusion Rate (mL/hr)",
+  "osmolarity": "IV Solution Osmolarity",
+  "osmolarityFormula": "Osmolarity = (2 × Na) + (Glucose/18) + (K) + (Cl) + (HCO3) + (Additives)",
+  "sodiumMEqPerL": "Sodium (mEq/L)",
+  "glucoseMgPerDl": "Glucose (mg/dL)",
+  "potassiumMEqPerL": "Potassium (mEq/L)",
+  "chlorideMEqPerL": "Chloride (mEq/L)",
+  "bicarbonateHCO3MEqPerL": "Bicarbonate (mEq/L)",
+  "additivesMOsm": "Additives (mOsm/L)",
+  "osmolarityResult": "Total Osmolarity (mOsm/L)"
 }
